@@ -219,6 +219,7 @@ function bindEvents() {
   $('rotate-token').addEventListener('click', rotateToken);
   $('delete-gift').addEventListener('click', deleteGift);
   $('download-offline').addEventListener('click', downloadOfflineGift);
+  $('print-pdf').addEventListener('click', printGiftPdf);
   $('clear-examples').addEventListener('click', clearExamples);
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
@@ -667,6 +668,35 @@ async function clearExamples() {
       toast('Примеры удалены — добавьте свои разделы');
     },
   });
+}
+
+async function printGiftPdf() {
+  // Окно открываем синхронно, иначе браузер может заблокировать его как всплывающее.
+  const win = window.open('', '_blank');
+  if (!win) {
+    toast('Разрешите всплывающие окна для этого сайта, чтобы сохранить PDF', true);
+    return;
+  }
+  const button = $('print-pdf');
+  const original = button.textContent;
+  button.disabled = true;
+  try {
+    await flushSave();
+    const { html } = await buildOfflineGift(state, (message) => {
+      button.textContent = message;
+    });
+    win.addEventListener('load', () => setTimeout(() => win.print(), 400), { once: true });
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+  } catch (error) {
+    win.close();
+    toast(`Не удалось подготовить PDF: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = original;
+  }
 }
 
 async function downloadOfflineGift() {

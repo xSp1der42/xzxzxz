@@ -42,6 +42,23 @@ function stripModuleSyntax(source) {
     .replace(/^export\s+/gm, '');
 }
 
+const PRINT_CSS = `
+/* Печать / «Сохранить как PDF»: всё должно попасть на страницы целиком. */
+@page { margin: 14mm; }
+@media print {
+  html, body { background: #fff !important; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .offline-print-button, .music-toggle, .lightbox, .category-chips, .gift-scroll { display: none !important; }
+  .gift-hero { min-height: auto !important; page-break-after: always; break-after: page; }
+  .gift-section, .memory-card, .gift-photo, .envelope-wrap, .letter-paper, .gift-finale {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .gift-photo img, .memory-photo img, .media-node { max-height: 70mm; object-fit: contain; }
+  .gift-reveal, .reveal { opacity: 1 !important; transform: none !important; }
+  a { text-decoration: none !important; }
+}
+`;
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -82,9 +99,10 @@ export async function buildOfflineGift(data, onProgress = () => {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>${title} — MOMENTO</title>
-<style>${css}</style>
+<style>${css}\n${PRINT_CSS}</style>
 </head>
 <body>
+<button class="offline-print-button" type="button" onclick="window.print()" style="position:fixed;right:18px;bottom:18px;z-index:99;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:12px 20px;box-shadow:var(--shadow-md);cursor:pointer">Сохранить в PDF</button>
 <div id="gift-root"></div>
 <script>window.__MOMENTO_DATA__ = ${safeData};<\/script>
 <script>

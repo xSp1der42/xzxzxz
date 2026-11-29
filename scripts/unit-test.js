@@ -247,6 +247,8 @@ test('редактор загружается без ошибок и перек�
     assert.match(doc.querySelector('#status-info').textContent, /Черновик/);
     assert.equal(doc.querySelector('#draft-btn').disabled, true);
     assert.equal(doc.querySelector('#public-link').textContent, bundle.meta.momUrl);
+    assert.ok(doc.querySelector('#download-offline'));
+    assert.ok(doc.querySelector('#print-pdf'));
 
     for (const [panel, title] of [
       ['photos', 'Фото, GIF и видео'],
@@ -319,6 +321,8 @@ test('офлайн-экспорт создаёт HTML, который откры
     assert.equal(filename, 'momento-Анна.html');
     assert.equal(mediaCount, 1);
     assert.match(html, /<style>/);
+    assert.match(html, /@media print/);
+    assert.match(html, /offline-print-button/);
     assert.match(html, /data:image\/png;base64,/);
 
     const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'file:///momento.html' });

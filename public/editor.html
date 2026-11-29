@@ -176,8 +176,11 @@
         <div class="panel-card">
           <h3>Офлайн-подарок для мамы</h3>
           <p>Скачайте один HTML-файл со всеми фото, GIF и видео внутри. Отправьте его маме в Telegram — подарок откроется без интернета, сайта и VPN.</p>
-          <button class="btn btn-primary btn-small" id="download-offline" type="button">Скачать подарок файлом</button>
-          <p class="field-hint" id="offline-hint" style="margin-top:12px">Файл собирается прямо в браузере, данные никуда не отправляются.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-small" id="download-offline" type="button">Скачать подарок файлом</button>
+            <button class="btn btn-outline btn-small" id="print-pdf" type="button">Сохранить в PDF</button>
+          </div>
+          <p class="field-hint" id="offline-hint" style="margin-top:12px">Файл собирается прямо в браузере, данные никуда не отправляются. В PDF видео станет статичным кадром — зато файл можно отправить даже туда, где HTML не пропускают.</p>
         </div>
         <div class="panel-card danger-zone">
           <h3>Удаление подарка</h3>
