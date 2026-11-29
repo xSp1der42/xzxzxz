@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e4e4"/><stop offset="1" stop-color="#e3bfc3"/></linearGradient>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ef"/><stop offset="1" stop-color="#f0d8d0"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <g stroke="#fdf2df" stroke-width="3" fill="none" opacity=".7">
+    <path d="M60 120 l16 -22 16 22 -16 22Z M500 90 l14 -18 14 18 -14 18Z M110 260 l10 -14 10 14 -10 14Z"/>
+  </g>
+  <ellipse cx="300" cy="680" rx="210" ry="30" fill="#b68f8f" opacity=".3"/>
+  <path d="M150 470 Q300 430 450 470 L430 660 Q300 690 170 660Z" fill="url(#cake)"/>
+  <path d="M150 470 Q300 430 450 470 L448 520 Q300 490 152 520Z" fill="#d99aa0"/>
+  <path d="M152 520 Q300 490 448 520 L440 570 Q300 545 160 570Z" fill="#f6dfd6"/>
+  <path d="M160 570 Q300 545 440 570 L430 660 Q300 690 170 660Z" fill="#eec9c2"/>
+  <g stroke="#fff" stroke-width="6" fill="none" opacity=".7">
+    <path d="M190 560 q25 26 50 0 M280 548 q25 26 50 0 M360 556 q25 26 50 0"/>
+  </g>
+  <g fill="#fff3d6">
+    <rect x="220" y="400" width="10" height="62" rx="5"/><rect x="295" y="388" width="10" height="72" rx="5"/><rect x="370" y="402" width="10" height="58" rx="5"/>
+  </g>
+  <g fill="#e79f5c">
+    <ellipse cx="225" cy="392" rx="8" ry="14"/><ellipse cx="300" cy="378" rx="8" ry="16"/><ellipse cx="375" cy="394" rx="8" ry="13"/>
+  </g>
+  <rect width="600" height="750" filter="url(#grain)" opacity=".5"/>
+</svg>

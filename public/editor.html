@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F6">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Личный редактор подарка MOMENTO">
+  <title>Редактор подарка — MOMENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="editor-shell">
+    <aside class="editor-sidebar" id="editor-sidebar">
+      <div class="editor-brand">
+        <span class="logo-mark">m</span>
+        <div><span class="logo-text">MOMENTO</span><small>редактор подарка</small></div>
+      </div>
+      <nav class="editor-nav" aria-label="Разделы редактора">
+        <button type="button" class="active" data-panel="overview"><span class="nav-icon">✦</span>Общие настройки</button>
+        <button type="button" data-panel="categories"><span class="nav-icon">▤</span>Категории</button>
+        <button type="button" data-panel="photos"><span class="nav-icon">▧</span>Фото, GIF и видео</button>
+        <button type="button" data-panel="letters"><span class="nav-icon">✉</span>Письма</button>
+        <button type="button" data-panel="memories"><span class="nav-icon">✺</span>Воспоминания</button>
+        <button type="button" data-panel="design"><span class="nav-icon">◈</span>Оформление</button>
+        <button type="button" data-panel="access"><span class="nav-icon">⌁</span>Доступ и ссылки</button>
+        <button type="button" data-panel="preview"><span class="nav-icon">◉</span>Предпросмотр</button>
+      </nav>
+      <div class="editor-sidebar-foot">
+        <p class="mini-note">Изменения сохраняются автоматически. Не закрывайте вкладку, пока индикатор показывает «Сохраняем…».</p>
+        <a class="btn btn-ghost btn-small btn-block" href="/">На главную</a>
+      </div>
+    </aside>
+
+    <main class="editor-main">
+      <div class="editor-topbar">
+        <button class="btn-icon mobile-editor-toggle" id="mobile-editor-toggle" type="button" aria-label="Открыть меню">☰</button>
+        <h2 id="panel-title">Общие настройки</h2>
+        <div class="editor-topbar-actions">
+          <span class="save-status" id="save-status"><span class="dot"></span><span class="status-label">Загрузка…</span></span>
+          <button class="btn btn-ghost btn-small" id="save-now" type="button">Сохранить</button>
+          <a class="btn btn-primary btn-small" id="open-public" href="#" target="_blank" rel="noopener">Открыть подарок ↗</a>
+        </div>
+      </div>
+
+      <!-- Общие настройки -->
+      <section class="panel active" id="panel-overview">
+        <div class="panel-card">
+          <h3>Основная информация</h3>
+          <p>Мы подготовили тексты-примеры и несколько писем с воспоминаниями. Перепишите их своими словами или удалите — всё редактируется. Ничего не придумывается за вас.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-momName">Имя мамы</label>
+              <input class="input" id="f-momName" data-gift-field="momName" maxlength="80" placeholder="Например, Анна">
+            </div>
+            <div class="field">
+              <label for="f-senderName">Имя отправителя</label>
+              <input class="input" id="f-senderName" data-gift-field="senderName" maxlength="80" placeholder="От кого подарок">
+            </div>
+            <div class="field wide">
+              <label for="f-title">Заголовок подарка</label>
+              <input class="input" id="f-title" data-gift-field="title" maxlength="140" placeholder="Например, Моя любимая мама">
+            </div>
+            <div class="field wide">
+              <label for="f-greeting">Вступительное поздравление</label>
+              <textarea class="textarea" id="f-greeting" data-gift-field="greeting" maxlength="4000" placeholder="Напишите несколько тёплых слов, с которых начнётся альбом…"></textarea>
+              <span class="field-hint">Появится на первой странице подарка.</span>
+              <div class="example-chips" id="greeting-examples"></div>
+            </div>
+            <div class="field wide">
+              <label for="f-finalMessage">Финальное послание</label>
+              <textarea class="textarea" id="f-finalMessage" data-gift-field="finalMessage" maxlength="4000" placeholder="Что вы хотите сказать маме в конце?"></textarea>
+              <span class="field-hint">Появится на последней странице подарка.</span>
+              <div class="example-chips" id="final-message-examples"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-card" id="status-card">
+          <h3>Публикация</h3>
+          <p>Черновик виден только вам. Когда ссылка для мамы активна, подарок открывается только по ней — в каталоге и поиске его нет.</p>
+          <div id="status-info" class="item-info" style="margin-bottom:18px"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-small" id="publish-btn" type="button">Активировать ссылку для мамы</button>
+            <button class="btn btn-ghost btn-small" id="hide-btn" type="button">Отключить ссылку</button>
+            <button class="btn btn-outline btn-small" id="draft-btn" type="button">Вернуть в черновик</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Категории -->
+      <section class="panel" id="panel-categories">
+        <div class="panel-head">
+          <div><h3>Категории</h3><p>Создайте свои разделы альбома и расположите их в нужном порядке.</p></div>
+          <button class="btn btn-primary btn-small" id="add-category" type="button">+ Новая категория</button>
+        </div>
+        <div class="panel-card"><div class="item-list" id="category-list"></div></div>
+      </section>
+
+      <!-- Фотографии -->
+      <section class="panel" id="panel-photos">
+        <div class="panel-head">
+          <div><h3>Фото, GIF и видео</h3><p>Перетащите свои файлы в область ниже или выберите их кнопкой. GIF останутся анимированными, видео будут проигрываться прямо на странице. Можно загружать сразу несколько.</p></div>
+        </div>
+        <div class="panel-card">
+          <div class="photo-toolbar">
+            <div class="field">
+              <label for="upload-category">Категория для загрузки</label>
+              <select class="select" id="upload-category"></select>
+            </div>
+            <div class="field">
+              <label for="filter-category">Показать</label>
+              <select class="select" id="filter-category"></select>
+            </div>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Загрузить фото, гифки и видео">
+            <div class="dropzone-icon" aria-hidden="true">⌒</div>
+            <h4 id="dropzone-title">Перетащите фото, гифку или видео сюда</h4>
+            <p>JPEG, PNG, WebP, GIF, MP4 или WebM · фото и GIF до 12 МБ, видео до 60 МБ · до 10 файлов за раз</p>
+            <button class="btn btn-ghost btn-small" id="choose-files" type="button">Выбрать файлы</button>
+            <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple>
+          </div>
+        </div>
+        <div class="panel-card"><div class="photo-grid" id="photo-grid"></div></div>
+      </section>
+
+      <!-- Письма -->
+      <section class="panel" id="panel-letters">
+        <div class="panel-head">
+          <div><h3>Письма</h3><p>Каждое письмо станет красивым конвертом, который мама откроет одним нажатием.</p></div>
+          <button class="btn btn-primary btn-small" id="add-letter" type="button">+ Новое письмо</button>
+        </div>
+        <div class="panel-card"><div class="item-list" id="letter-list"></div></div>
+      </section>
+
+      <!-- Воспоминания -->
+      <section class="panel" id="panel-memories">
+        <div class="panel-head">
+          <div><h3>Воспоминания</h3><p>Истории с датой, фотографией и парой строк от сердца.</p></div>
+          <button class="btn btn-primary btn-small" id="add-memory" type="button">+ Новое воспоминание</button>
+        </div>
+        <div class="panel-card"><div class="item-list" id="memory-list"></div></div>
+      </section>
+
+      <!-- Оформление -->
+      <section class="panel" id="panel-design">
+        <div class="panel-head">
+          <div><h3>Оформление</h3><p>Тема меняет страницу подарка: цвета, типографику и настроение.</p></div>
+        </div>
+        <div class="panel-card"><div class="theme-grid" id="theme-grid"></div></div>
+      </section>
+
+      <!-- Доступ -->
+      <section class="panel" id="panel-access">
+        <div class="panel-head"><div><h3>Доступ и ссылки</h3><p>Две разные ссылки: одна — для вас, другая — только для просмотра.</p></div></div>
+        <div class="panel-card">
+          <h3>Ссылка редактора</h3>
+          <p>Позволяет менять содержимое, загружать фотографии и удалять подарок. Никому не отправляйте её.</p>
+          <div class="link-row"><code id="editor-link">—</code><button class="btn btn-ghost btn-small" data-copy="editor-link" type="button">Копировать</button></div>
+          <button class="btn btn-outline btn-small" id="rotate-token" type="button" style="margin-top:18px">Отозвать и создать новую ссылку</button>
+          <p class="field-hint" id="token-hint" style="margin-top:12px"></p>
+        </div>
+        <div class="panel-card">
+          <h3>Ссылка для мамы</h3>
+          <p>Отправьте её маме. По этой ссылке можно только смотреть подарок: редактировать нельзя, в каталоге и поиске его нет.</p>
+          <div class="link-row"><code id="public-link">—</code><button class="btn btn-ghost btn-small" data-copy="public-link" type="button">Копировать</button></div>
+        </div>
+        <div class="panel-card danger-zone">
+          <h3>Удаление подарка</h3>
+          <p>Подарок и все загруженные фотографии будут удалены без возможности восстановления.</p>
+          <button class="btn btn-small" id="delete-gift" type="button" style="background:#a33446;color:#fff">Удалить подарок</button>
+        </div>
+      </section>
+
+      <!-- Предпросмотр -->
+      <section class="panel" id="panel-preview">
+        <div class="panel-head">
+          <div><h3>Предпросмотр</h3><p>Так подарок увидит мама. Вы можете листать, открывать письма и фотографии.</p></div>
+          <button class="btn btn-ghost btn-small" id="refresh-preview" type="button">Обновить</button>
+        </div>
+        <div class="preview-frame-wrap">
+          <div class="preview-bar"><span>Предпросмотр · <span id="preview-theme">Нежная розовая</span></span><span>музыка скрыта в предпросмотре</span></div>
+          <div class="preview-scroll"><div id="preview-root"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="edit-modal">
+    <form class="modal-inner" id="modal-form">
+      <div class="modal-head"><h3 id="modal-title">Редактирование</h3><button class="btn-icon" type="button" id="modal-close" aria-label="Закрыть">×</button></div>
+      <div id="modal-fields"></div>
+      <p class="modal-error" id="modal-error"></p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-small" type="button" id="modal-cancel">Отмена</button>
+        <button class="btn btn-primary btn-small" type="submit" id="modal-submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <noscript><p style="padding:24px;text-align:center">Для работы редактора включите JavaScript.</p></noscript>
+  <script type="module" src="/js/editor.js"></script>
+</body>
+</html>

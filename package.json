@@ -1,0 +1,36 @@
+{
+  "name": "momento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MOMENTO — персональные цифровые подарки для мам",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "dev:all": "node scripts/dev-all.js",
+    "start": "node src/server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "check": "node --check src/server.js && node --check src/routes/public.js && node --check src/routes/upload.js && node --check src/routes/editor.js && node --check src/services/media.js && node --check src/services/starterContent.js && node --check public/js/app.js && node --check public/js/editor.js && node --check public/js/gift.js && node --check public/js/gift-render.js && node --check public/js/media.js && node --check public/js/sample-texts.js",
+    "test:unit": "node scripts/unit-test.js",
+    "test:integration": "node scripts/integration-test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.865.0",
+    "@aws-sdk/s3-request-presigner": "^3.865.0",
+    "compression": "^1.8.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^17.12.0-beta.19",
+    "jsdom": "^31.0.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/windows-x64@17.12.0-beta.19": true
+  }
+}

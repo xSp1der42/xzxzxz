@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfd9"/><stop offset=".55" stop-color="#f1c9bd"/><stop offset="1" stop-color="#dcae9e"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb9a9a"/><stop offset="1" stop-color="#8f7c86"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="600" height="750" fill="url(#sky)"/>
+  <circle cx="410" cy="330" r="120" fill="#fff0d6" opacity=".8"/>
+  <path d="M0 430 H600 V750 H0Z" fill="url(#sea)"/>
+  <path d="M0 470 q120 -18 240 0 t360 0 M0 530 q160 -20 320 0 t280 0 M0 610 q180 -22 360 0 t240 0" stroke="#fff4eb" stroke-width="4" fill="none" opacity=".45"/>
+  <path d="M0 680 q160 -40 320 -10 t280 -6 V750 H0Z" fill="#c9a99f"/>
+  <g fill="#f7e8df" opacity=".8">
+    <ellipse cx="120" cy="700" rx="22" ry="12" transform="rotate(-18 120 700)"/>
+    <ellipse cx="470" cy="718" rx="28" ry="13" transform="rotate(12 470 718)"/>
+  </g>
+  <g fill="#6f4d54">
+    <circle cx="215" cy="470" r="24"/><path d="M191 495 q24 -14 48 0 l8 140 h-64Z"/>
+    <circle cx="300" cy="462" r="21"/><path d="M279 484 q21 -12 42 0 l7 151 h-56Z"/>
+    <path d="M238 530 q30 18 60 -6" stroke="#6f4d54" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <rect width="600" height="750" filter="url(#grain)" opacity=".5"/>
+</svg>

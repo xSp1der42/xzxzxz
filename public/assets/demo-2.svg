@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9ece6"/><stop offset="1" stop-color="#e8c9c8"/></linearGradient>
+    <linearGradient id="vase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf6"/><stop offset=".5" stop-color="#e7d3cd"/><stop offset="1" stop-color="#f6e7e0"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect x="0" y="520" width="600" height="230" fill="#d9b7b2" opacity=".35"/>
+  <g stroke="#8b6b62" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M300 520 Q280 360 250 250"/><path d="M300 520 Q330 350 370 240"/><path d="M300 520 Q300 330 300 190"/>
+    <path d="M300 520 Q250 390 180 320"/><path d="M300 520 Q360 400 430 330"/>
+  </g>
+  <g fill="#c47b83">
+    <circle cx="250" cy="240" r="44"/><circle cx="370" cy="230" r="40"/><circle cx="300" cy="180" r="48"/>
+    <circle cx="180" cy="310" r="36"/><circle cx="430" cy="320" r="38"/>
+  </g>
+  <g fill="#f2d4cd">
+    <circle cx="250" cy="240" r="20"/><circle cx="370" cy="230" r="18"/><circle cx="300" cy="180" r="22"/>
+    <circle cx="180" cy="310" r="16"/><circle cx="430" cy="320" r="17"/>
+  </g>
+  <g fill="#a8796c" opacity=".75">
+    <ellipse cx="300" cy="350" rx="52" ry="22" transform="rotate(-26 300 350)"/>
+    <ellipse cx="345" cy="390" rx="46" ry="20" transform="rotate(24 345 390)"/>
+  </g>
+  <path d="M225 500 Q300 470 375 500 L355 690 Q300 710 245 690Z" fill="url(#vase)"/>
+  <ellipse cx="300" cy="500" rx="75" ry="16" fill="#cdb0aa"/>
+  <rect width="600" height="750" filter="url(#grain)" opacity=".5"/>
+</svg>
