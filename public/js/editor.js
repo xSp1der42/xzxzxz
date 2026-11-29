@@ -179,9 +179,11 @@ function bindEvents() {
   $('hide-btn').addEventListener('click', () => changeStatus('hidden'));
   $('draft-btn').addEventListener('click', () => changeStatus('draft'));
 
-  $('add-category').addEventListener('click', openCategoryModal);
-  $('add-letter').addEventListener('click', openLetterModal);
-  $('add-memory').addEventListener('click', openMemoryModal);
+  // Важно: не передавать событие клика как редактируемую запись —
+  // иначе modal считает её существующей и шлёт PATCH с несуществующим id.
+  $('add-category').addEventListener('click', () => openCategoryModal());
+  $('add-letter').addEventListener('click', () => openLetterModal());
+  $('add-memory').addEventListener('click', () => openMemoryModal());
 
   $('choose-files').addEventListener('click', () => $('file-input').click());
   $('dropzone').addEventListener('click', (event) => {
@@ -217,6 +219,7 @@ function bindEvents() {
   $('rotate-token').addEventListener('click', rotateToken);
   $('delete-gift').addEventListener('click', deleteGift);
   $('download-offline').addEventListener('click', downloadOfflineGift);
+  $('clear-examples').addEventListener('click', clearExamples);
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const value = $(button.dataset.copy).textContent;
@@ -642,6 +645,30 @@ function deleteGift() {
   });
 }
 
+async function clearExamples() {
+  const lists = ['categories', 'letters', 'memories'];
+  const count = lists.reduce((total, name) => total + state[name].length, 0);
+  if (!count) {
+    toast('Примеров уже нет');
+    return;
+  }
+  confirmAction({
+    title: 'Удалить все примеры?',
+    message: `Будут удалены разделы, письма и воспоминания (${count} записей). Фотографии не тронутся.`,
+    submitLabel: 'Удалить примеры',
+    danger: true,
+    onConfirm: async () => {
+      for (const name of lists) {
+        for (const item of [...state[name]]) {
+          await apiRequest(`/api/editor/${name}/${item.id}`, { method: 'DELETE', token });
+        }
+      }
+      await reload();
+      toast('Примеры удалены — добавьте свои разделы');
+    },
+  });
+}
+
 async function downloadOfflineGift() {
   const button = $('download-offline');
   const hint = $('offline-hint');
@@ -728,7 +755,7 @@ async function moveItem(collection, index, direction) {
 
 function openModal({ title, fields = [], message = '', submitLabel = 'Сохранить', danger = false, onSubmit }) {
   const dialog = $('edit-modal');
-  $('modal-title').textContent = title;
+  $('modal-heading').textContent = title;
   $('modal-error').textContent = '';
   const container = $('modal-fields');
   clear(container);

@@ -199,6 +199,8 @@ test('редактор загружается без ошибок и перек�
   const dom = new JSDOM(html, { url: 'http://localhost:3000/editor/test-token' });
   dom.window.scrollTo = () => {};
   dom.window.HTMLMediaElement.prototype.pause = () => {};
+  dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
   const bundle = {
     gift: {
       id: '11111111-1111-4111-8111-111111111111',
@@ -259,6 +261,18 @@ test('редактор загружается без ошибок и перек�
       );
       assert.ok(doc.querySelector(`#panel-${panel}`).classList.contains('active'), `панель ${panel} не открылась`);
       assert.equal(doc.querySelector('#panel-title').textContent, title);
+    }
+
+    // Кнопки «добавить» не должны передавать событие клика как существующую запись.
+    for (const [buttonId, expected] of [
+      ['add-category', 'Новая категория'],
+      ['add-letter', 'Новое письмо'],
+      ['add-memory', 'Новое воспоминание'],
+    ]) {
+      doc.querySelector(`#${buttonId}`).dispatchEvent(
+        new dom.window.MouseEvent('click', { bubbles: true }),
+      );
+      assert.equal(doc.querySelector('#modal-heading').textContent, expected);
     }
   } finally {
     Object.assign(global, previous);

@@ -113,14 +113,18 @@ editorRouter.post('/gift/rotate-editor-token', asyncRoute(async (req, res) => {
 // ── Категории ─────────────────────────────────────────────────
 
 editorRouter.post('/categories', asyncRoute(async (req, res) => {
-  const body = assertOnlyKeys(assertBody(req.body || {}), ['title', 'description']);
+  const body = assertOnlyKeys(assertBody(req.body || {}), ['title', 'description', 'coverPhotoId']);
   const title = text(body.title, 'Название категории', 120, { required: true, min: 1, allowNewlines: false });
   const description = text(body.description ?? '', 'Описание категории', 600);
+  const coverPhotoId = hasAny(body, ['coverPhotoId'])
+    ? await resolvePhotoId(req.giftId, body.coverPhotoId)
+    : null;
   const result = await withTransaction(async (client) => {
     const position = await nextPosition(req.giftId, 'categories', client);
     const inserted = await client.query(
-      'INSERT INTO categories (gift_id, title, description, position) VALUES ($1, $2, $3, $4) RETURNING *',
-      [req.giftId, title, description, position],
+      `INSERT INTO categories (gift_id, title, description, cover_photo_id, position)
+       VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+      [req.giftId, title, description, coverPhotoId, position],
     );
     return inserted.rows[0];
   });
