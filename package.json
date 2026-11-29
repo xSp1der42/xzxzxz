@@ -12,7 +12,7 @@
     "dev:all": "node scripts/dev-all.js",
     "start": "node src/server.js",
     "db:migrate": "node scripts/migrate.js",
-    "check": "node --check src/server.js && node --check src/routes/public.js && node --check src/routes/upload.js && node --check src/routes/editor.js && node --check src/services/media.js && node --check src/services/starterContent.js && node --check public/js/app.js && node --check public/js/editor.js && node --check public/js/gift.js && node --check public/js/gift-render.js && node --check public/js/media.js && node --check public/js/sample-texts.js",
+    "check": "node --check src/server.js && node --check src/routes/public.js && node --check src/routes/upload.js && node --check src/routes/editor.js && node --check src/services/media.js && node --check src/services/starterContent.js && node --check public/js/app.js && node --check public/js/editor.js && node --check public/js/gift.js && node --check public/js/gift-render.js && node --check public/js/media.js && node --check public/js/offline-export.js && node --check public/js/sample-texts.js",
     "test:unit": "node scripts/unit-test.js",
     "test:integration": "node scripts/integration-test.js"
   },

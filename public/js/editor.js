@@ -3,6 +3,7 @@ import { el, clear, truncate, copyText } from './dom.js';
 import { renderGift, THEME_LABELS } from './gift-render.js';
 import { mediaNode } from './media.js';
 import { STARTER_GIFT, STARTER_LETTERS, STARTER_MEMORIES } from './sample-texts.js';
+import { buildOfflineGift, downloadHtml } from './offline-export.js';
 
 const $ = (id) => document.getElementById(id);
 let token = editorTokenFromUrl();
@@ -215,6 +216,7 @@ function bindEvents() {
 
   $('rotate-token').addEventListener('click', rotateToken);
   $('delete-gift').addEventListener('click', deleteGift);
+  $('download-offline').addEventListener('click', downloadOfflineGift);
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const value = $(button.dataset.copy).textContent;
@@ -638,6 +640,27 @@ function deleteGift() {
       window.location.assign('/');
     },
   });
+}
+
+async function downloadOfflineGift() {
+  const button = $('download-offline');
+  const hint = $('offline-hint');
+  const original = button.textContent;
+  button.disabled = true;
+  try {
+    await flushSave();
+    const { html, filename, mediaCount } = await buildOfflineGift(state, (message) => {
+      button.textContent = message;
+    });
+    downloadHtml(html, filename);
+    hint.textContent = `Готово: ${filename}. Медиафайлов внутри: ${mediaCount}. Отправьте файл маме.`;
+    toast('Офлайн-подарок скачан');
+  } catch (error) {
+    toast(`Не удалось собрать файл: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = original;
+  }
 }
 
 // ── Предпросмотр ───────────────────────────────────────────────────────

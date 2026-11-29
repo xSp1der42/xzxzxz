@@ -265,6 +265,60 @@ test('редактор загружается без ошибок и перек�
   }
 });
 
+test('офлайн-экспорт создаёт HTML, который открывается без сайта', async () => {
+  const { JSDOM } = await import('jsdom');
+  const { buildOfflineGift } = await import('../public/js/offline-export.js');
+  const source = async (name) => fs.readFile(new URL(`../public/${name}`, import.meta.url), 'utf8');
+  const bundle = {
+    gift: {
+      id: '11111111-1111-4111-8111-111111111111',
+      publicSlug: 'testslug1234567890', status: 'published',
+      momName: 'Анна', senderName: 'Саша', title: 'Тестовый подарок',
+      greeting: 'Привет, мама', finalMessage: 'С любовью', theme: 'rose',
+    },
+    categories: [],
+    photos: [{ id: '1', url: 'http://localhost:3000/api/media/photo.webp', kind: 'image', caption: 'Фото' }],
+    letters: [{ id: '1', title: 'Письмо', body: 'Текст письма', design: 'classic' }],
+    memories: [],
+  };
+  const previous = { fetch: global.fetch, FileReader: global.FileReader };
+  global.fetch = async (path) => {
+    if (String(path).endsWith('.css') || String(path).endsWith('.js')) {
+      return { ok: true, text: async () => source(String(path).replace(/^\//, '')) };
+    }
+    return {
+      ok: true,
+      blob: async () => new Blob([Buffer.from('fake-image')], { type: 'image/png' }),
+    };
+  };
+  global.FileReader = class {
+    readAsDataURL(blob) {
+      blob.arrayBuffer().then((buffer) => {
+        this.result = `data:${blob.type};base64,${Buffer.from(buffer).toString('base64')}`;
+        this.onload?.();
+      });
+    }
+  };
+
+  try {
+    const { html, filename, mediaCount } = await buildOfflineGift(bundle);
+    assert.equal(filename, 'momento-Анна.html');
+    assert.equal(mediaCount, 1);
+    assert.match(html, /<style>/);
+    assert.match(html, /data:image\/png;base64,/);
+
+    const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'file:///momento.html' });
+    const doc = dom.window.document;
+    assert.match(doc.querySelector('.gift-hero h1').textContent, /Тестовый подарок/);
+    assert.match(doc.querySelector('.gift-photo img').getAttribute('src'), /^data:image\/png;base64,/);
+
+    doc.querySelector('.envelope').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+    assert.ok(doc.querySelector('.letter-content').classList.contains('open'));
+  } finally {
+    Object.assign(global, previous);
+  }
+});
+
 test.after(async () => {
   await fs.rm(tempDir, { recursive: true, force: true });
 });
