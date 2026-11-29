@@ -47,6 +47,24 @@ app.use(express.static(config.publicDir, {
   maxAge: { '/assets': '7d', '/css': '1h', '/js': '1h' },
   setHeaders(res, filePath) {
     if (filePath.endsWith('.html')) res.set('Cache-Control', 'no-store');
+    if (path.basename(filePath) === 'print.html') {
+      // В это окно редактор передаёт уже собранный HTML со встроенными
+      // стилями и скриптами. Основной CSP заблокировал бы их как inline.
+      res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      res.set('Content-Security-Policy', [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:",
+        "img-src 'self' data: blob: *",
+        "media-src 'self' blob: data:",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'self'",
+      ].join('; '));
+    }
   },
 }));
 

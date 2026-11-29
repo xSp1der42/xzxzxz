@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Подготовка PDF — MOMENTO</title>
+</head>
+<body>
+<script>
+  // Редактор открывает это окно и передаёт готовый HTML через postMessage.
+  // У страницы свой CSP с разрешёнными встроенными скриптами — иначе
+  // встроенный рендерер подарка блокировался бы и окно оставалось пустым.
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (event.data?.type !== 'momento-print:html' || typeof event.data.html !== 'string') return;
+
+    document.open();
+    document.write(event.data.html);
+    document.close();
+    window.focus();
+    setTimeout(() => window.print(), 500);
+  });
+
+  window.opener?.postMessage({ type: 'momento-print:ready' }, window.location.origin);
+</script>
+</body>
+</html>

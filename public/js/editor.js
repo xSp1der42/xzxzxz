@@ -672,7 +672,8 @@ async function clearExamples() {
 
 async function printGiftPdf() {
   // Окно открываем синхронно, иначе браузер может заблокировать его как всплывающее.
-  const win = window.open('', '_blank');
+  // Оно ведёт на отдельную страницу с CSP, разрешающим встроенный рендерер подарка.
+  const win = window.open('/print.html', '_blank');
   if (!win) {
     toast('Разрешите всплывающие окна для этого сайта, чтобы сохранить PDF', true);
     return;
@@ -681,14 +682,13 @@ async function printGiftPdf() {
   const original = button.textContent;
   button.disabled = true;
   try {
+    await waitForPrintWindow(win);
     await flushSave();
     const { html } = await buildOfflineGift(state, (message) => {
       button.textContent = message;
     });
-    win.addEventListener('load', () => setTimeout(() => win.print(), 400), { once: true });
-    win.document.open();
-    win.document.write(html);
-    win.document.close();
+    if (win.closed) throw new Error('Окно печати было закрыто');
+    win.postMessage({ type: 'momento-print:html', html }, window.location.origin);
     win.focus();
   } catch (error) {
     win.close();
@@ -697,6 +697,29 @@ async function printGiftPdf() {
     button.disabled = false;
     button.textContent = original;
   }
+}
+
+function waitForPrintWindow(win) {
+  return new Promise((resolve, reject) => {
+    const origin = window.location.origin;
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Окно печати не загрузилось'));
+    }, 10_000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      window.removeEventListener('message', onMessage);
+    }
+    function onMessage(event) {
+      if (event.source !== win || event.origin !== origin) return;
+      if (event.data?.type !== 'momento-print:ready') return;
+      cleanup();
+      resolve();
+    }
+
+    window.addEventListener('message', onMessage);
+  });
 }
 
 async function downloadOfflineGift() {

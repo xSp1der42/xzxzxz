@@ -93,6 +93,19 @@ try {
   }
   assert.ok(ready, 'сервер не запустился');
 
+  // Страница печати должна отдаваться со своим CSP: встроенный рендерер
+  // подарка, переданный через postMessage, не должен блокироваться basic CSP.
+  const printResponse = await fetch(`${base}/print.html`);
+  const printHtml = await printResponse.text();
+  assert.equal(printResponse.status, 200);
+  assert.match(printHtml, /momento-print:html/);
+  assert.match(printHtml, /momento-print:ready/);
+  assert.match(
+    printResponse.headers.get('content-security-policy') || '',
+    /script-src 'self' 'unsafe-inline'/,
+    'у страницы печати должен быть CSP с разрешёнными встроенными скриптами',
+  );
+
   // 1. Создание двух независимых подарков.
   const created = await request('/api/gifts', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
