@@ -48,7 +48,10 @@ if (!exists.rowCount) await admin.query('CREATE DATABASE momento OWNER momento')
 await admin.end();
 
 process.env.PORT = String(port);
-process.env.APP_BASE_URL = process.env.APP_BASE_URL || `http://localhost:${port}`;
+// Render сам передаёт адрес сервиса — ссылки в подарках будут вести на него.
+process.env.APP_BASE_URL = process.env.RENDER_EXTERNAL_HOSTNAME
+  ? `https://${process.env.RENDER_EXTERNAL_HOSTNAME}`
+  : (process.env.APP_BASE_URL || `http://localhost:${port}`);
 process.env.DATABASE_URL = `postgres://momento:momento@127.0.0.1:${dbPort}/momento`;
 process.env.STORAGE_DRIVER = 'local';
 process.env.STORAGE_LOCAL_DIR = mediaDir;
